@@ -6,13 +6,13 @@
 
 A [Claude Code](https://claude.com/claude-code) skill that turns a topic into a motion graphics marketing video in mixed Bangla and English.
 
-[![Watch the demo](https://img.shields.io/badge/Watch_the_demo-E5432B?style=for-the-badge)](docs/demo.mp4)
+[![Watch the demo](https://img.shields.io/badge/Watch_the_demo-E5432B?style=for-the-badge)](https://cdn.jsdelivr.net/gh/irfan0072/bangla-motion-video@main/docs/demo.mp4)
 ![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-1D1A16?style=for-the-badge)
 ![macOS](https://img.shields.io/badge/macOS-0F7672?style=for-the-badge)
 
-<a href="docs/demo.mp4"><img src="docs/preview.gif" width="300" alt="Preview of the demo video: script, voice, design and editing cards pile up, then one typed line starts the work"></a>
+<a href="https://cdn.jsdelivr.net/gh/irfan0072/bangla-motion-video@main/docs/demo.mp4"><img src="docs/preview.gif" width="300" alt="Preview of the demo video: script, voice, design and editing cards pile up, then one typed line starts the work"></a>
 
-*The demo was made with this skill. [Watch it with sound](docs/demo.mp4) (54 seconds).*
+*The demo was made with this skill. [Watch it with sound](https://cdn.jsdelivr.net/gh/irfan0072/bangla-motion-video@main/docs/demo.mp4) (54 seconds).*
 
 </div>
 
