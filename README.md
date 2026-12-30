@@ -94,3 +94,11 @@ Add `brands/<your-brand>.md` with the name, its Bangla spelling, colours, wordin
 - Claude Code and Cartesia have their own prices and limits.
 - Claude cannot hear the result. Listen once before you publish.
 - In the demo, the terminal, Cartesia and tea stall screens are drawings. The BiChat app screens use made-up people.
+
+## Contributing
+
+Ideas, bug reports and pull requests are welcome, in Bangla or English. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE). You may use, change and share the code. The BiChat name, logo and app screens in the demo are not part of the licence.
