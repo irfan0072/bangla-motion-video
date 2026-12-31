@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>Style examples</title>
+<link rel="stylesheet" href="kit.css">
+<body><div id="stage" class="fill"></div>
+<script src="kit.js"></script>
+<script src="moves.js"></script>
+<script>
+/* One short example of each style in references/styles.md. Needs only the two fonts. Not a video: read it, take what fits.
+   0-11 s quick launch, 11-22 s story explainer, 22-34 s feature tour. */
+const look = (el, o) => { for (const k in o) el.style.setProperty(`--${k}`, o[k]); };
+const LIGHT = { accent: '#1F6FEB', accent2: '#58C4F6', ink: '#0B1B33' };
+const NIGHT = { accent: '#2F7BFF', accent2: '#7CC4FF', ink: '#fff' };
+const WARM = { accent: '#E5432B', accent2: '#F6B825', ink: '#1D1A16' };
+const bar = (w, c = '#0B1B3322', h = 26) => `<i style="display:block;width:${w}%;height:${h}px;border-radius:20px;background:${c};margin-bottom:26px"></i>`;
+const sheet = (c) => `<div style="padding:44px">${bar(46, c, 44)}${bar(92)}${bar(80)}<div style="height:220px;border-radius:26px;background:${c};opacity:.85;margin:14px 0 40px"></div>${bar(88)}${bar(64)}${bar(90)}${bar(52)}${bar(76)}${bar(90)}${bar(70)}${bar(84)}${bar(40)}</div>`;
+const spark = (c, w = 150) => `<svg width="${w}" height="${w}" viewBox="-50 -50 100 100"><path d="M0-50Q6-6 50 0 6 6 0 50-6 6-50 0-6-6 0-50Z" fill="${c}"/></svg>`;
+const all = (el, vars, ...build) => { look(el, vars); return (t) => build.forEach((f) => f(t)); };
+
+/* Quick launch */
+scene(0, 3, '#F7F9FF', (el) => all(el, LIGHT, sweep(el, 'শুধু topic', 700, { size: 150, from: -.6, to: 1.1 }), sweep(el, 'লিখে *দাও।*', 700, { size: 150, from: 1.35 })));
+scene(3, 6, '#F7F9FF', (el) => all(el, LIGHT, tunnel(el, ['#1F6FEB', '#58C4F6', '#FFC145', '#1F6FEB'].map(sheet)), sweep(el, 'Script। Voice। *Video।*', 780, { size: 84, from: .5, step: .35 })), 'cut');
+scene(6, 8.6, '#F7F9FF', (el) => all(el, LIGHT, sweep(el, 'Render হচ্ছে', 430, { size: 84 }), counter(el, { of: '/100', y: 620, from: .3 }), confetti(el, { from: 1.75, y: 860 })), 'cut');
+scene(8.6, 11.4, '#F7F9FF', (el) => all(el, LIGHT, wordmark(el, spark('#1F6FEB'), 'Video ready', 760)), 'cut');
+
+/* Story explainer */
+const button = [{ t: .3, x: 900, y: 1500 }, { t: 1.4, x: 610, y: 850, click: true }];
+scene(11, 13.6, 'radial-gradient(circle at 50% 44%,#1746C9,#04081C 62%)', (el) => {
+  const b = $('<div class="glass" style="left:240px;top:760px;width:600px;height:150px;border-radius:90px;display:grid;place-items:center;font-size:60px;font-weight:680">Video বানাও</div>', el);
+  return all(el, NIGHT, (t) => { b.style.transform = `scale(${1 - press(t, button)})`; }, cursor(el, button));
+}, 'circle');
+scene(13.6, 16.4, 'radial-gradient(circle at 80% 20%,#1746C9,#04081C 60%)', (el) => {
+  $('<div class="glass" style="left:110px;top:560px;width:860px;height:520px"></div>', el);
+  return all(el, NIGHT, counter(el, { end: 30, y: 620, size: 260, ink: '#fff', bar: false, from: .3, len: 1 }), sweep(el, 'frame প্রতি second-এ', 930, { size: 68, ink: '#fff', from: .7 }));
+}, 'cut');
+scene(16.4, 19.6, 'radial-gradient(circle at 60% 44%,#1746C9,#04081C 64%)', (el) => all(el, NIGHT, sweep(el, 'সব এক জায়গায়', 290, { size: 92, ink: '#fff' }),
+  flow(el, [`${icon(I.bot, '#7CC4FF', 52)}Script`, `${icon(I.mic, '#7CC4FF', 52)}Voice`, `${icon(I.app, '#7CC4FF', 52)}Design`, `${icon(I.share, '#7CC4FF', 52)}Music`], `<div>${icon(I.cam, '#fff', 110)}<div>Video</div></div>`, { from: .3, y: 830 })), 'cut');
+scene(19.6, 22.4, 'linear-gradient(#F4F8FF,#BFD6FF 55%,#5C8DF5)', (el) => all(el, { ...NIGHT, ink: '#0B1B4A' }, coin(el, icon(I.lock, '#2F7BFF', 120), 560, { to: 1.2 }), sweep(el, 'তোমার *approval*', 890, { from: .2, to: 1.2 }),
+  coin(el, icon(I.cam, '#2F7BFF', 120), 560, { from: 1.4 }), sweep(el, 'তারপর *render*', 890, { from: 1.6 })), 'circle');
+
+/* Feature tour */
+scene(22, 25.3, '#1D1A16', (el) => all(el, { ...WARM, ink: '#FFF6E5' }, blobs(el, [['#5b1f14', 900, 300, 800]]), sweep(el, 'Video বানানো *কঠিন?*', 720, { size: 130, ink: '#FFF6E5' })), 'rise');
+scene(24.4, 27.2, '#FFF6E5', (el) => all(el, WARM, blobs(el, [['#FFD9A0', 160, 1500, 800], ['#FFC9BC', 950, 400, 700]]), wordmark(el, spark('#E5432B'), 'এখন সহজ', 760, { from: .45 })), 'spark');
+scene(27.2, 31.2, '#FFF6E5', (el) => all(el, WARM, blobs(el, [['#FFC9BC', 160, 500, 800], ['#FFD9A0', 950, 1500, 700]]),
+  pills(el, [{ html: 'Script', bg: '#F6B825' }, { html: 'Voice', bg: '#E5432B', color: '#fff' }, { html: 'Caption', bg: '#0F7672', color: '#fff' }, { html: 'Music', bg: '#F2B4A8' }], { hub: spark('#E5432B', 130), y: 800 })), 'cut');
+scene(31.2, 34, '#1D1A16', (el) => all(el, { ...WARM, ink: '#FFF6E5' }, sweep(el, 'আগে *frame* দেখো', 330, { ink: '#FFF6E5' }), tilt(el, sheet('#E5432B'), { from: .3, y: 620 })), 'circle');
+start(34);
+</script>

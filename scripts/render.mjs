@@ -12,12 +12,15 @@ const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/M
 const [W, H] = (process.env.SIZE ?? '1080x1920').split('x').map(Number);
 const [page, out, length, ...rest] = process.argv.slice(2);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'render-'));
+const browsers = new Set(); // closed at the end, also after an error
 
 async function open(n) {
   const dir = path.join(tmp, `c${n}`);
   const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`,
     '--allow-file-access-from-files', '--hide-scrollbars', '--force-device-scale-factor=1',
     `--window-size=${W},${H}`, 'about:blank'], { stdio: 'ignore' });
+  browsers.add(chrome);
+  chrome.once('exit', () => browsers.delete(chrome));
   const file = path.join(dir, 'DevToolsActivePort');
   for (let i = 0; !fs.existsSync(file) && i < 200; i++) await new Promise((r) => setTimeout(r, 50));
   await new Promise((r) => setTimeout(r, 100));
@@ -86,11 +89,15 @@ try {
     const list = path.join(tmp, 'list.txt');
     fs.writeFileSync(list, parts.map((p) => `file '${p}'`).join('\n'));
     const audio = rest[1];
-    await ffmpeg(['-f', 'concat', '-safe', '0', '-i', list, ...(audio ? ['-i', audio, '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-shortest'] : []),
+    await ffmpeg(['-f', 'concat', '-safe', '0', '-i', list, ...(audio ? ['-i', audio, '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,apad', '-ar', '48000', '-t', `${total / fps}`] : []),
       '-c:v', 'copy', '-movflags', '+faststart', out]);
     console.log(`${total} frames -> ${out}`);
   }
+} catch (error) {
+  console.error(`Render failed. ${error.message}`);
+  process.exitCode = 1;
 } finally {
+  await Promise.all([...browsers].map((b) => { const gone = once(b, 'exit'); b.kill(); return gone; }));
   // Chrome helpers can still be writing for a moment after it exits.
   for (let i = 0; i < 30; i++) {
     try { fs.rmSync(tmp, { recursive: true, force: true }); break; } catch { await new Promise((r) => setTimeout(r, 100)); }

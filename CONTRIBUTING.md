@@ -13,6 +13,7 @@ Open an [issue](https://github.com/irfan0072/bangla-motion-video/issues). For a 
 3. Make one change per pull request, and keep it small.
 4. Test it with a real video, or at least the part you changed:
    - `scripts/build_script.py`: run it on a `script.json`.
+   - `scripts/timing.py`: run it on a real voice file and compare the captions with the sound.
    - `scripts/render.mjs`, `scripts/frames.py` or `template/`: render a few still frames and look at them.
    - `SKILL.md`: run the skill once with a short topic.
 5. Push your branch and open a pull request to `main`. Add a picture or a short clip when the result looks different.

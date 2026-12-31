@@ -31,12 +31,18 @@ The default is a vertical Reel, 1080x1920, 45 to 60 seconds. Music and effects a
 
 ![Four steps: type a topic, confirm the features, get two scripts, change one numbered frame](docs/steps.jpg)
 
-1. **Type your topic.** Claude lists what the video could show.
+1. **Type your topic and pick a style.** Claude shows four styles, then lists what the video could show.
 2. **Confirm the list.** Nothing is written or designed before your yes.
 3. **Get two matching scripts.** One is for the voice and one is for the screen.
 4. **Make the voice.** Paste the voice script in [Cartesia](https://cartesia.ai) and give the audio file to Claude. Skip this for a video without a voice.
 5. **Check numbered frames.** Say "change number 4" and only that one changes.
 6. **Get the final MP4.** With a voice, captions follow it word by word, and you also get an SRT file.
+
+### Four styles
+
+![Four video styles: quick launch, story explainer, feature tour and bold cards](docs/styles.jpg)
+
+Or describe your own, or send a link to a video you like.
 
 ### Why two scripts?
 
@@ -66,7 +72,6 @@ Start a new Claude Code session, then type:
 - Node.js 22 or newer
 - ffmpeg
 - Python 3 with Pillow and NumPy
-- The fonts `Geist.ttf` and `NotoSansBengali.ttf`, in the video's `assets/` folder
 - A Cartesia account, only for videos with a voice
 
 ```bash
@@ -83,9 +88,16 @@ Add `brands/<your-brand>.md` with the name, its Bangla spelling, colours, wordin
 |---|---|
 | `SKILL.md` | The instructions Claude follows |
 | `scripts/build_script.py` | Checks the two scripts and writes `voice.txt` and `caption.txt` |
+| `scripts/timing.py` | Finds when each word is spoken, for the captions and the SRT file |
+| `scripts/mix.py` | Lowers the music under the voice and writes one sound file |
 | `scripts/frames.py` | Makes the numbered review sheets |
 | `scripts/render.mjs` | Renders the page to MP4 through headless Chrome and ffmpeg |
-| `template/index.html` | Drawing kit for scenes, titles, phones and chapters |
+| `references/styles.md` | The four video styles and when to use each move |
+| `template/index.html` | The page to edit for each video |
+| `template/kit.js`, `kit.css` | Drawing kit for scenes, titles, phones and chapters, and the brand colours |
+| `template/moves.js` | Motion moves: tilted screens, counters, orbits, flows, cursor and more |
+| `template/styles.html` | Working examples of the styles |
+| `template/assets/` | The fonts, under the [SIL Open Font License](template/assets/OFL.txt) |
 | `template/soundtrack.py` | Makes the music and sound effects |
 | `template/bake.py` | Prepares app screenshots. Written for BiChat, so edit its list for your app |
 
@@ -101,4 +113,4 @@ Ideas, bug reports and pull requests are welcome, in Bangla or English. See [CON
 
 ## License
 
-[MIT](LICENSE). You may use, change and share the code. The BiChat name, logo and app screens in the demo are not part of the licence.
+[MIT](LICENSE). You may use, change and share the code. The two fonts have their own [open licence](template/assets/OFL.txt). The BiChat name, logo and app screens in the demo are not part of the licence.
